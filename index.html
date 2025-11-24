@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvin | Aerospace Engineering Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-dark: #0a0e27;
+            --secondary-dark: #141b3d;
+            --accent-blue: #00d4ff;
+            --accent-orange: #ff6b35;
+            --text-light: #e8e8e8;
+            --text-gray: #a0a0a0;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Header */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .header-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff 0%, #00a8ff 50%, #0088ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.8)); }
+        }
+        
+        .header-subtitle {
+            font-size: 1.8em;
+            color: var(--accent-orange);
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+        
+        .header-description {
+            font-size: 1.3em;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .cta-primary {
+            background: linear-gradient(135deg, var(--accent-blue), #0088ff);
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.6);
+        }
+        
+        .cta-secondary {
+            background: transparent;
+            color: var(--accent-orange);
+            border: 2px solid var(--accent-orange);
+        }
+        
+        .cta-secondary:hover {
+            background: var(--accent-orange);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--accent-blue);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-orange), transparent);
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .profile-image-container {
+            position: relative;
+        }
+        
+        .profile-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #00d4ff, #0088ff, #ff6b35);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6em;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .about-text h3 {
+            font-size: 2em;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .about-text p {
+            font-size: 1.2em;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .stat-box {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-box:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: rgba(20, 27, 61, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+        }
+        
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, #1a1f3a, #2a3050);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-title {
+            font-size: 1.5em;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+        }
+        
+        .project-description {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--accent-blue);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background: rgba(20, 27, 61, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+        
+        .skill-category:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+        
+        .skill-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .skill-category h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 10px 0;
+            color: var(--text-gray);
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .skill-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-orange));
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding: 25px;
+            background: rgba(20, 27, 61, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover {
+            border-color: var(--accent-blue);
+            transform: translateX(10px);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 30px;
+            width: 15px;
+            height: 15px;
+            background: var(--accent-blue);
+            border: 3px solid var(--primary-dark);
+            border-radius: 50%;
+        }
+        
+        .timeline-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-blue);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-date {
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-item p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .contact-card {
+            background: rgba(20, 27, 61, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .contact-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+        }
+        
+        .contact-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .contact-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+        
+        .contact-card a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        
+        .contact-card a:hover {
+            color: var(--text-light);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        footer p {
+            color: var(--text-gray);
+            margin: 10px 0;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .footer-links a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 3em;
+            }
+            
+            .header-subtitle {
+                font-size: 1.3em;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                padding-left: 30px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="stars" id="stars"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#skills">SKILLS</a></li>
+            <li><a href="#experience">EXPERIENCE</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Header -->
+    <header id="home">
+        <div class="header-content">
+            <h1 class="header-title">MARVIN</h1>
+            <p class="header-subtitle">AEROSPACE ENGINEER</p>
+            <p class="header-description">
+                Designing the Future of Flight | CAD Specialist | Aviation Enthusiast<br>
+                Building Tomorrow's Aerospace Technology Today
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="cta-btn cta-primary">VIEW PROJECTS</a>
+                <a href="#contact" class="cta-btn cta-secondary">GET IN TOUCH</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div style="font-size: 2em; color: var(--accent-blue);">▼</div>
+        </div>
+    </header>
+    
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">ABOUT ME</h2>
+            <div class="about-grid">
+                <div class="profile-image-container">
+                    <div class="profile-image">🚀</div>
+                </div>
+                <div class="about-text">
+                    <h3>Aerospace Engineering Student</h3>
+                    <p>
+                        I'm an aerospace engineering student at City College of San Francisco with a passion for aircraft design, 
+                        CAD modeling, and hands-on aviation projects. My mission is to contribute to the future of aerospace through 
+                        innovative design and engineering excellence.
+                    </p>
+                    <p>
+                        With practical experience working at San Francisco International Airport and a growing portfolio of aerospace 
+                        projects, I combine real-world aviation knowledge with technical engineering skills. From building foam board 
+                        drones to creating detailed CAD models of iconic aircraft, I'm constantly pushing the boundaries of what I can create.
+                    </p>
+                    <p>
+                        Currently seeking STEM internship opportunities to apply my skills in a professional aerospace environment 
+                        while continuing to expand my expertise in aircraft systems and design.
+                    </p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number">14</div>
+                            <div class="stat-label">Course Units</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">6+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">SFO</div>
+                            <div class="stat-label">Airport Ops</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">FEATURED PROJECTS</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🚀</div>
+                    <div class="project-content">
+                        <h3 class="project-title">NASA Space Shuttle Model</h3>
+                        <p class="project-description">
+                            High-fidelity scale model of the Space Shuttle orbiter, showcasing detailed understanding of 
+                            orbital vehicle design, thermal protection systems, and reusable spacecraft architecture.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Model Building</span>
+                            <span class="tag">Spacecraft Design</span>
+                            <span class="tag">Orbital Mechanics</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">🛩️</div>
+                    <div class="project-content">
+                        <h3 class="project-title">A-10 Warthog CAD Model</h3>
+                        <p class="project-description">
+                            Detailed Fusion 360 model of the A-10 Thunderbolt II close air support aircraft, featuring 
+                            accurate dimensions, GAU-8 cannon integration, and twin-engine configuration.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Fusion 360</span>
+                            <span class="tag">3D CAD</span>
+                            <span class="tag">Military Aviation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">✈️</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Foam Board Drone Builds</h3>
+                        <p class="project-description">
+                            Series of custom-built foam board drones exploring aerodynamics, flight stability, 
+                            and lightweight structural design through hands-on prototyping and flight testing.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">UAV Design</span>
+                            <span class="tag">Aerodynamics</span>
+                            <span class="tag">Flight Testing</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">📐</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Paper Aircraft Models</h3>
+                        <p class="project-description">
+                            Precision-crafted paper models of various aircraft including commercial and military designs, 
+                            demonstrating attention to detail and understanding of aircraft geometry and proportions.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Scale Modeling</span>
+                            <span class="tag">Technical Drawing</span>
+                            <span class="tag">Precision Craft</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">🎥</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Aerospace Content Creation</h3>
+                        <p class="project-description">
+                            Educational TikTok content covering aerospace engineering concepts, aircraft design principles, 
+                            and aviation technology for public engagement and STEM outreach.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">STEM Education</span>
+                            <span class="tag">Content Creation</span>
+                            <span class="tag">Public Outreach</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">⚙️</div>
+                    <div class="project-content">
+                        <h3 class="project-title">Aircraft Engine Models</h3>
+                        <p class="project-description">
+                            Upcoming project series focusing on jet engine and turbofan designs to deepen understanding 
+                            of propulsion systems, thermodynamics, and internal flow mechanics.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Propulsion</span>
+                            <span class="tag">Thermodynamics</span>
+                            <span class="tag">In Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">TECHNICAL SKILLS</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <div class="skill-icon">💻</div>
+                    <h3>CAD & Design</h3>
+                    <ul class="skill-list">
+                        <li>Fusion 360</li>
+                        <li>Onshape CAD</li>
+                        <li>3D Modeling</li>
+                        <li>Technical Drawing</li>
+                        <li>Engineering Documentation</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-icon">✈️</div>
+                    <h3>Aerospace Knowledge</h3>
+                    <ul class="skill-list">
+                        <li>Aircraft Systems</li>
+                        <li>Aerodynamics</li>
+                        <li>Flight Mechanics</li>
+                        <li>Airport Operations</li>
+                        <li>Aviation Safety</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-icon">📐</div>
+                    <h3>Engineering Fundamentals</h3>
+                    <ul class="skill-list">
+                        <li>Advanced Mathematics</li>
+                        <li>Chemistry</li>
+                        <li>Physics Principles</li>
+                        <li>Engineering Analysis</li>
+                        <li>Technical Communication</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Hands-On Skills</h3>
+                    <ul class="skill-list">
+                        <li>Model Building</li>
+                        <li>Rapid Prototyping</li>
+                        <li>UAV Assembly</li>
+                        <li>Testing & Iteration</li>
+                        <li>Problem Solving</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">EDUCATION & EXPERIENCE</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>City College of San Francisco</h3>
+                    <div class="timeline-date">Current Student | Aerospace Engineering</div>
+                    <p>
+                        <strong>Coursework:</strong> Mathematics 95, Chemistry 40, Communication Studies (14 units total)<br><br>
+                        Pursuing comprehensive aerospace engineering education with focus on aircraft design, 
+                        propulsion systems, and aerospace structures. Preparing for transfer to four-year 
+                        aerospace engineering program.
+                    </p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Baggage Handler | Swissport</h3>
+                    <div class="timeline-date">San Francisco International Airport</div>
+                    <p>
+                        Gained invaluable hands-on experience with aircraft ground operations, ramp procedures, 
+                        and airport logistics systems. Direct exposure to various aircraft types including wide-body 
+                        jets and regional aircraft. Developed strong understanding of aviation safety protocols, 
+                        team coordination in high-pressure environments, and practical aircraft handling procedures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">GET IN TOUCH</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:your.email@example.com">your.email@example.com</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank">Connect With Me</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>TikTok</h3>
+                    <a href="https://tiktok.com/@yourusername" target="_blank">@yourusername</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">💾</div>
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/yourusername" target="_blank">View My Code</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Marvin | Aerospace Engineering Portfolio</p>
+            <p>Designed with passion for aviation and space exploration</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript for Stars Animation -->
+    <script>
+        // Create animated stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
